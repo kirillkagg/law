@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoGA Slide Knowledge Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #0f172a;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            padding: 30px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background: #1e293b;
+            padding: 20px 30px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .slide-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .slide-btn {
+            padding: 12px;
+            background: #1e293b;
+            border: 2px solid #334155;
+            color: #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .slide-btn:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            background: #0f2a3d;
+        }
+
+        .slide-btn.active {
+            background: #38bdf8;
+            border-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        .slide-btn.completed {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .material-section {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #38bdf8;
+        }
+
+        .material-section h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .material-section p, .material-section ul {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .material-section ul {
+            margin-left: 20px;
+        }
+
+        .material-section li {
+            margin-bottom: 8px;
+        }
+
+        .question-section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .question-stem {
+            font-size: 1.1rem;
+            color: #f1f5f9;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #38bdf8;
+            background: #0f2a3d;
+        }
+
+        .option input[type="radio"] {
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .option.selected {
+            border-color: #38bdf8;
+            background: #0f2a3d;
+        }
+
+        .option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .feedback {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #38bdf8;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            border-left-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .feedback.correct .feedback-title {
+            color: #10b981;
+        }
+
+        .feedback.incorrect .feedback-title {
+            color: #ef4444;
+        }
+
+        .feedback-text {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #0f172a;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: #f1f5f9;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+
+        .score-summary {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid #334155;
+        }
+
+        .score-summary h2 {
+            color: #38bdf8;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .completion-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .completion-message.show {
+            display: block;
+        }
+
+        .completion-message h2 {
+            color: #10b981;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .completion-message p {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .reset-btn {
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            background: #0284c7;
+        }
+
+        .case-law-badge {
+            display: inline-block;
+            background: #334155;
+            color: #cbd5e1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px 5px 5px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 SoGA Slide Knowledge Tester</h1>
+            <p>Test your understanding of the Sale of Goods Act, contractual terms, and case law</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">Slide 1 of 10 | Questions: 0 / 0 Correct</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="testContainer">
+                <div class="slide-selector" id="slideSelector"></div>
+
+                <div id="materialSection" class="material-section">
+                    <h3 id="slideTitle">Slide 1: Learning Outcomes</h3>
+                    <div id="slideContent"></div>
+                </div>
+
+                <div id="questionContainer"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousSlide()">← Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+                </div>
+            </div>
+
+            <div id="completionSection" class="completion-message">
+                <h2>🎉 Quiz Complete!</h2>
+                <div class="score-summary">
+                    <div class="score-display" id="finalScore">0%</div>
+                    <p id="finalMessage">Great effort! Review any weaker areas.</p>
+                </div>
+                <button class="reset-btn" onclick="resetQuiz()">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Slide Content and Questions Data
+        const slidesData = [
+            {
+                id: 1,
+                title: "Learning Outcomes",
+                material: "By the end of this lecture, you will be able to: <ul><li>Distinguish between conditions, warranties and innominate terms</li><li>Appreciate the difference between express and implied terms</li><li>Distinguish between different types of sales contracts and the legislation governing them</li><li>Identify and interpret the key implied terms under the Sale of Goods Act 1979</li></ul>",
+                questions: [
+                    {
+                        stem: "What are the three main types of contractual terms in terms of classification?",
+                        options: [
+                            "Express, implied, and statutory",
+                            "Conditions, warranties, and innominate terms",
+                            "Written, oral, and customs",
+                            "Essential, minor, and neutral"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The three main classifications are conditions (major terms), warranties (minor terms), and innominate/intermediate terms (determined by breach severity).",
+                        caselaw: "General contract law principle"
+                    },
+                    {
+                        stem: "Which Act governs implied terms in business-to-business sales contracts?",
+                        options: [
+                            "Consumer Rights Act 2015",
+                            "Sale of Goods Act 1979",
+                            "Unfair Contract Terms Act 1977",
+                            "Supply of Goods and Services Act 1982"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The Sale of Goods Act 1979 (SoGA) governs business-to-business contracts for the sale of goods.",
+                        caselaw: "SoGA 1979"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Contractual Terms and Classification",
+                material: "<strong>Conditions</strong> – major, fundamental contractual terms crucial to its existence. Breach remedies: damages and/or repudiation. <br><br><strong>Warranties</strong> – minor, subsidiary terms. Breach remedy: damages only (no right to repudiate). <br><br><strong>Innominate (Intermediate) Terms</strong> – either conditions or warranties; determined in the event of breach using the 'damage test': Has the injured party been substantially deprived of the whole benefit of the contract? Yes = condition; No = warranty.",
+                questions: [
+                    {
+                        stem: "What is the main remedy available for breach of a warranty?",
+                        options: [
+                            "Damages and the right to repudiate the contract",
+                            "Damages only",
+                            "Specific performance",
+                            "Injunction and damages"
+                        ],
+                        correctIndex: 1,
+                        explanation: "For a breach of warranty, the injured party has the right to damages only. They cannot terminate/repudiate the contract.",
+                        caselaw: "Sale of Goods Act principle"
+                    },
+                    {
+                        stem: "In Hong Kong Fir Shipping v Kawasaki Kisen Kaisha [1962], why was the charterer not entitled to terminate the contract?",
+                        options: [
+                            "Because the seaworthiness clause was a warranty, not a condition",
+                            "Because the 20-week delay did not substantially deprive them of the whole benefit of the 2-year charter",
+                            "Because the shipowners had expressly excluded liability",
+                            "Because the charterer failed to give notice of breach"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The Court applied the 'damage test' for innominate terms. Although 20 weeks were lost, this represented only ~10% of a 2-year charter, so did not substantially deprive the charterer of the whole benefit. The term was thus a warranty.",
+                        caselaw: "Hong Kong Fir Shipping v Kawasaki Kisen Kaisha [1962]"
+                    },
+                    {
+                        stem: "What approach did Hong Kong Fir introduce for classifying innominate terms?",
+                        options: [
+                            "Look at the wording of the contract",
+                            "Refer to statutory lists",
+                            "Examine the effect of the breach on the innocent party",
+                            "Ask the contracting parties their intention"
+                        ],
+                        correctIndex: 2,
+                        explanation: "Hong Kong Fir established that innominate terms should be classified by examining the effect of the breach. If it deprives the innocent party of substantially the whole benefit, it's a condition; otherwise, it's a warranty.",
+                        caselaw: "Hong Kong Fir Shipping v Kawasaki Kisen Kaisha [1962]"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Express and Implied Terms",
+                material: "<strong>Express Terms</strong> – Contained in contract, written or oral, specifically agreed by the parties. <br><br><strong>Implied Terms</strong> – Not specifically agreed but implied by: <ul><li>Statute (e.g., Sale of Goods Act 1979)</li><li>Court at common law – to give business efficacy or implement presumed intentions</li><li>Custom and usage in the trade</li></ul>",
+                questions: [
+                    {
+                        stem: "What is the main difference between express and implied terms?",
+                        options: [
+                            "Express terms are always written; implied terms are always oral",
+                            "Express terms are agreed by the parties; implied terms are not specifically agreed but added by law or courts",
+                            "Express terms are statutory; implied terms are contractual",
+                            "Express terms protect consumers; implied terms protect businesses"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Express terms are those specifically agreed by the contracting parties (in writing or orally). Implied terms are those not agreed but introduced by statute, courts, or custom to give effect to contracts.",
+                        caselaw: "General contract law"
+                    },
+                    {
+                        stem: "Which of the following is NOT a source of implied terms?",
+                        options: [
+                            "Statute (e.g., Sale of Goods Act 1979)",
+                            "Court implication at common law",
+                            "Custom and usage in the trade",
+                            "Previous dealings between the parties"
+                        ],
+                        correctIndex: 3,
+                        explanation: "The three main sources of implied terms are statute, court implication at common law (business efficacy and officious bystander tests), and custom/usage. Previous dealings, while relevant to interpretation, are not a separate source of implied terms.",
+                        caselaw: "General contract law"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Terms Implied by Courts at Common Law",
+                material: "Courts imply terms into commonly occurring contracts to protect the vulnerable party (e.g., employment contracts, tenancy agreements). <br><br><strong>Business Efficacy Test</strong> – A term is implied if the contract cannot function without it; it is necessarily implied to give 'business effectiveness' to the contract. <br><br><strong>Officious Bystander Test</strong> – Would a hypothetical officious bystander, standing beside the parties at contracting, receive the answer 'Of course' if they asked 'Do you mean to include this term?' If yes, the term is implied.",
+                questions: [
+                    {
+                        stem: "In Liverpool City Council v Irwin [1976], what term did the courts imply?",
+                        options: [
+                            "A duty on the tenant to pay rent",
+                            "A duty on the landlord to maintain common parts of multi-occupancy premises",
+                            "A right for tenants to withhold rent indefinitely",
+                            "A duty on all tenants to maintain the building"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The House of Lords implied a duty on the landlord (LCC) to take reasonable care of common parts (stairs, lifts, hallways, etc.) in multi-occupancy premises, even though there was no written tenancy agreement.",
+                        caselaw: "Liverpool City Council v Irwin [1976] AC 239"
+                    },
+                    {
+                        stem: "What is the Business Efficacy Test used to determine?",
+                        options: [
+                            "Whether the contract is profitable for both parties",
+                            "Whether a contract term should be implied because the contract cannot function without it",
+                            "Whether the contract complies with statutory requirements",
+                            "Whether both parties understood the contract terms"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The Business Efficacy Test asks whether a term is necessarily implied to make the contract work as a commercial arrangement. If the contract cannot function without the term, it is implied.",
+                        caselaw: "General contract law principle"
+                    },
+                    {
+                        stem: "The Officious Bystander Test asks:",
+                        options: [
+                            "Would a neutral third party enforce the contract?",
+                            "Would a bystander notice the breach?",
+                            "Would the parties say 'Of course' if asked about including a particular term?",
+                            "Would a bystander benefit from the contract?"
+                        ],
+                        correctIndex: 2,
+                        explanation: "The Officious Bystander Test is a hypothetical exercise: if an officious bystander asked the parties 'Do you mean to include this term?' and they answered 'Of course,' then the term is so obvious it should be implied.",
+                        caselaw: "General contract law principle"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Statutory Implied Terms (SoGA 1979 & CRA 2015)",
+                material: "<strong>Statutory implied terms</strong> operate independently of the parties' intention, purely because legislation requires them. <br><br><strong>Business-to-Business (B2B):</strong> Sale of Goods Act 1979 (SoGA) <br><br><strong>Business-to-Consumer (B2C):</strong> Consumer Rights Act 2015 (CRA) <br><br>Both regimes imply terms about: title, description, satisfactory quality, fitness for purpose, and sale by sample.",
+                questions: [
+                    {
+                        stem: "Which Act governs implied terms in business-to-consumer sales contracts?",
+                        options: [
+                            "Sale of Goods Act 1979",
+                            "Consumer Rights Act 2015",
+                            "Unfair Contract Terms Act 1977",
+                            "Regulations of the Consumer Contracts"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The Consumer Rights Act 2015 (CRA) governs business-to-consumer contracts, implying terms about conformity with description, satisfactory quality, and fitness for purpose.",
+                        caselaw: "Consumer Rights Act 2015"
+                    },
+                    {
+                        stem: "What is the key difference between B2B and B2C statutory regimes?",
+                        options: [
+                            "B2B applies only to manufactured goods; B2C applies to all goods",
+                            "B2B uses the SoGA 1979; B2C uses the CRA 2015",
+                            "B2B has no statutory implied terms; B2C has strong protections",
+                            "There is no meaningful difference"
+                        ],
+                        correctIndex: 1,
+                        explanation: "SoGA 1979 governs B2B contracts for sale of goods; CRA 2015 governs B2C contracts. Both imply terms about quality and fitness, but the statutory framework differs.",
+                        caselaw: "SoGA 1979 and CRA 2015"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "s.12 SoGA 1979 – Title",
+                material: "<strong>s.12 SoGA 1979</strong> implies a <strong>condition</strong> that the seller has the right to sell the goods. It also implies a <strong>warranty</strong> that the goods are sold free from encumbrances (i.e., no third-party claims to ownership). <br><br><strong>Rowland v Divall [1923]</strong> – The seller who had unwittingly purchased a car from a thief could not pass title. Although the car was undamaged and the buyer had the use of it for a period, the seller was in breach of the implied term relating to title because they never held title.",
+                questions: [
+                    {
+                        stem: "What does s.12 SoGA 1979 imply about the seller?",
+                        options: [
+                            "The seller must have obtained the goods legally",
+                            "The seller has the right to sell the goods",
+                            "The seller must guarantee the goods are new",
+                            "The seller must provide insurance for the goods"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Section 12 SoGA implies a condition that the seller has the right to sell the goods—i.e., the seller has legal title or the authority to transfer it.",
+                        caselaw: "Sale of Goods Act 1979, s.12"
+                    },
+                    {
+                        stem: "In Rowland v Divall [1923], why did the buyer succeed despite the car being undamaged?",
+                        options: [
+                            "Because the seller charged too much",
+                            "Because the seller had no title to sell (the car was stolen)",
+                            "Because the buyer rejected the car immediately",
+                            "Because the car did not meet satisfactory quality"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The defendant seller had bought the car from a thief and thus never held title. Even though the claimant buyer had benefited from use, the breach of the title condition was strict—the seller simply had no right to sell.",
+                        caselaw: "Rowland v Divall [1923]"
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "s.13 SoGA 1979 – Description",
+                material: "<strong>s.13 SoGA 1979</strong> implies a term that where goods are sold by description, they will match that description. <br><br><strong>Key principle:</strong> The buyer must have relied on the description. <br><br><strong>Harlingdon & Leinster Enterprises Ltd v Christopher Hull Fine Art Ltd (1991)</strong> – Claimants (art dealers) bought a painting for £6,000 described as by German impressionist Gabrielle Munter. The painting was fake. However, the claimants sent their own experts to inspect it, showing they did not rely on the description. Sale was not 'by description,' so s.13 did not apply.",
+                questions: [
+                    {
+                        stem: "What is required for s.13 SoGA 1979 to apply?",
+                        options: [
+                            "The goods must be new",
+                            "The goods must be sold by description AND the buyer must have relied on it",
+                            "The seller must be a registered business",
+                            "The goods must be defective"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Section 13 requires both that goods are sold by description AND that the buyer relied on that description. If the buyer inspected goods independently (as in Harlingdon), s.13 may not apply.",
+                        caselaw: "Sale of Goods Act 1979, s.13"
+                    },
+                    {
+                        stem: "In Harlingdon & Leinster v Christopher Hull Fine Art [1991], why did the buyer's claim under s.13 fail?",
+                        options: [
+                            "Because the painting was expensive",
+                            "Because the buyer sent experts to inspect the painting, showing they did not rely on the seller's description",
+                            "Because the seller was not an expert in German art",
+                            "Because the buyer did not reject the painting immediately"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The claimant art dealers sent their own experts to inspect the painting before purchase. By doing so, they demonstrated they did not rely on the seller's description ('by Gabrielle Munter'), so s.13 did not apply.",
+                        caselaw: "Harlingdon & Leinster Enterprises Ltd v Christopher Hull Fine Art Ltd (1991)"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "s.14(2) SoGA 1979 – Satisfactory Quality",
+                material: "<strong>s.14(2) SoGA 1979</strong> implies a term that where goods are sold in the course of business, they shall be of <strong>satisfactory quality</strong>. <br><br>A reasonable person would consider goods satisfactory, taking account of: description, price, fitness for all purposes, appearance, finish, freedom from minor defects, safety, and durability. <br><br><strong>Cases:</strong><br>• <strong>Ward v MGM Marine Ltd (2012)</strong> – Luxury yacht engine exploded on maiden voyage; not of satisfactory quality.<br>• <strong>Wilson v Rickett Cockerell &Co. Ltd (1954)</strong> – Coal contaminated with detonator fragments that exploded; not satisfactory.<br>• <strong>Darren Egan v Motor Services (Bath) Ltd (2007)</strong> – Audi TT with steering alignment within tolerance; held satisfactory despite buyer's concerns.",
+                questions: [
+                    {
+                        stem: "What factors must be considered when assessing 'satisfactory quality' under s.14(2)?",
+                        options: [
+                            "Only the price paid",
+                            "Description, price, fitness for purpose, appearance, finish, freedom from defects, safety, and durability",
+                            "Only the seller's reputation",
+                            "Only whether the goods are new"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Section 14(2) directs courts to consider multiple factors: description, price, fitness for all purposes, appearance and finish, freedom from minor defects, safety, and durability.",
+                        caselaw: "Sale of Goods Act 1979, s.14(2)"
+                    },
+                    {
+                        stem: "In Wilson v Rickett Cockerell [1954], what made the coal unsatisfactory?",
+                        options: [
+                            "It was too expensive",
+                            "It was contaminated with detonator fragments that caused an explosion",
+                            "It was delivered late",
+                            "The buyer ordered the wrong quantity"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The coal was inseparably contaminated with detonator fragments left from mining, which exploded when burnt and caused structural damage. This made it unsafe and not of satisfactory quality.",
+                        caselaw: "Wilson v Rickett, Cockerell &Co. Ltd (1954)"
+                    },
+                    {
+                        stem: "In Darren Egan v Motor Services (Bath) Ltd [2007], the Audi TT's steering was held to be:",
+                        options: [
+                            "Not satisfactory; the steering veer was unsafe",
+                            "Not satisfactory; it was a defect",
+                            "Satisfactory; the alignment was within manufacturer's tolerance and specification",
+                            "Satisfactory but a warranty breach"
+                        ],
+                        correctIndex: 2,
+                        explanation: "The judge found the car was 'camber sensitive' with alignment within manufacturer's tolerances. Although the buyer felt unsafe, this was held to be within satisfactory quality, regardless of the car's high specification and cost.",
+                        caselaw: "Darren Egan v Motor Services (Bath) Ltd (2007)"
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "s.14(3) SoGA 1979 – Fitness for Purpose",
+                material: "<strong>s.14(3) SoGA 1979</strong> implies a term that where goods are sold in the course of business, they shall be fit for their ordinary/usual purpose, plus any specific purpose made known to the seller at the time of sale. <br><br><strong>Frost v Aylesbury Dairy Co [1905]</strong> – The claimant contracted typhoid from milk purchased from the defendant. Despite quality checks on random batches, the milk was not fit for its usual purpose of safe drinking. The seller was liable.",
+                questions: [
+                    {
+                        stem: "What does s.14(3) SoGA 1979 require about fitness for purpose?",
+                        options: [
+                            "Goods must be fit for the most unusual purpose the buyer can imagine",
+                            "Goods must be fit for their ordinary purpose and any specific purpose made known to the seller",
+                            "The buyer must tell the seller in writing what purpose they intend",
+                            "Fitness for purpose is the buyer's responsibility, not the seller's"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Section 14(3) implies that goods sold in the course of business must be fit for their usual/ordinary purpose and any particular purpose the buyer communicated to the seller at the time of sale.",
+                        caselaw: "Sale of Goods Act 1979, s.14(3)"
+                    },
+                    {
+                        stem: "In Frost v Aylesbury Dairy Co [1905], why was the seller liable?",
+                        options: [
+                            "Because the milk was cold",
+                            "Because the buyer did not store the milk properly",
+                            "Because the milk was not fit for its usual purpose (safe drinking), even though quality checks were done",
+                            "Because the buyer did not read the label"
+                        ],
+                        correctIndex: 2,
+                        explanation: "Although the defendant performed random quality checks, the milk was contaminated and caused typhoid. The milk was not fit for its ordinary purpose of safe drinking, so s.14(3) was breached.",
+                        caselaw: "Frost v Aylesbury Dairy Co [1905]"
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "s.15 SoGA 1979 – Sale by Sample",
+                material: "<strong>s.15 SoGA 1979</strong> implies a term that where goods are sold by sample, the sample will correspond with the remainder of the bulk. Any defect in the remainder will be visible upon a reasonable inspection of the sample. <br><br><strong>Godley v Perry [1960]</strong> – A catapult (toy weapon) was not as robust as the sample inspected. It broke in use, causing injury to a young boy. The goods did not correspond with the sample, breaching s.15.",
+                questions: [
+                    {
+                        stem: "What does s.15 SoGA 1979 imply about a sale by sample?",
+                        options: [
+                            "The sample must be identical in every respect to all goods",
+                            "The sample should correspond with the remainder of the bulk, and any defect should be visible on inspection",
+                            "The buyer can reject goods if they dislike the sample",
+                            "The seller can substitute the sample with lower-quality goods"
+                        ],
+                        correctIndex: 1,
+                        explanation: "Section 15 implies that goods sold by sample must correspond with the bulk, and any defect in the remainder must be reasonably visible from inspection of the sample.",
+                        caselaw: "Sale of Goods Act 1979, s.15"
+                    },
+                    {
+                        stem: "In Godley v Perry [1960], what was the breach?",
+                        options: [
+                            "The catapult was too expensive",
+                            "The catapult was the wrong colour compared to the sample",
+                            "The catapult was not as robust as the sample and broke in use, causing injury",
+                            "The catapult was delivered late"
+                        ],
+                        correctIndex: 2,
+                        explanation: "The catapult supplied was less robust than the sample. It broke in use and injured the buyer (a young boy), showing it did not correspond with the sample, breaching s.15.",
+                        caselaw: "Godley v Perry [1960]"
+                    }
+                ]
+            }
+        ];
+
+        // State Management
+        let currentSlideIndex = 0;
+        let scores = {}; // {slideId: {correct: X, total: Y}}
+        let selectedAnswers = {}; // {slideId: {questionIndex: optionIndex}}
+        let answered = {}; // {slideId: {questionIndex: boolean}}
+
+        // Initialize scores
+        slidesData.forEach(slide => {
+            scores[slide.id] = { correct: 0, total: slide.questions.length };
+            selectedAnswers[slide.id] = {};
+            answered[slide.id] = {};
+            slide.questions.forEach((_, idx) => {
+                selectedAnswers[slide.id][idx] = -1;
+                answered[slide.id][idx] = false;
+            });
+        });
+
+        // Render Slide Selector
+        function renderSlideSelector() {
+            const selector = document.getElementById('slideSelector');
+            selector.innerHTML = '';
+            slidesData.forEach((slide, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'slide-btn';
+                btn.textContent = `Slide ${slide.id}`;
+
+                if (idx === currentSlideIndex) {
+                    btn.classList.add('active');
+                }
+
+                if (scores[slide.id].correct === scores[slide.id].total && scores[slide.id].total > 0) {
+                    btn.classList.add('completed');
+                }
+
+                btn.onclick = () => goToSlide(idx);
+                selector.appendChild(btn);
+            });
+        }
+
+        // Load and Render Current Slide
+        function renderSlide() {
+            const slide = slidesData[currentSlideIndex];
+
+            document.getElementById('slideTitle').textContent = `Slide ${slide.id}: ${slide.title}`;
+            document.getElementById('slideContent').innerHTML = slide.material;
+
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = '';
+
+            slide.questions.forEach((question, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-section';
+
+                const qNum = document.createElement('div');
+                qNum.className = 'question-number';
+                qNum.textContent = `Question ${idx + 1} of ${slide.questions.length}`;
+                qDiv.appendChild(qNum);
+
+                const stem = document.createElement('div');
+                stem.className = 'question-stem';
+                stem.textContent = question.stem;
+                qDiv.appendChild(stem);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                question.options.forEach((option, optIdx) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q${idx}`;
+                    radio.value = optIdx;
+                    radio.id = `q${idx}_opt${optIdx}`;
+
+                    if (selectedAnswers[slide.id][idx] === optIdx) {
+                        radio.checked = true;
+                    }
+
+                    radio.onchange = () => selectAnswer(idx, optIdx);
+
+                    const label = document.createElement('label');
+                    label.htmlFor = `q${idx}_opt${optIdx}`;
+                    label.textContent = option;
+
+                    optionDiv.appendChild(radio);
+                    optionDiv.appendChild(label);
+                    optionsDiv.appendChild(optionDiv);
+                });
+
+                qDiv.appendChild(optionsDiv);
+
+                // Feedback section
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.id = `feedback${idx}`;
+
+                if (answered[slide.id][idx]) {
+                    feedback.classList.add('show');
+                    const isCorrect = selectedAnswers[slide.id][idx] === question.correctIndex;
+                    feedback.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                    const title = document.createElement('div');
+                    title.className = 'feedback-title';
+                    title.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect';
+                    feedback.appendChild(title);
+
+                    const text = document.createElement('div');
+                    text.className = 'feedback-text';
+                    text.innerHTML = `<strong>Explanation:</strong> ${question.explanation}<br><br><em>Related:</em> ${question.caselaw}`;
+                    feedback.appendChild(text);
+
+                    // Highlight options
+                    setTimeout(() => {
+                        const options = optionsDiv.querySelectorAll('.option');
+                        options.forEach((opt, i) => {
+                            opt.classList.remove('selected', 'correct', 'incorrect');
+                            if (i === question.correctIndex) {
+                                opt.classList.add('correct');
+                            } else if (i === selectedAnswers[slide.id][idx] && i !== question.correctIndex) {
+                                opt.classList.add('incorrect');
+                            }
+                        });
+                    }, 0);
+                }
+
+                qDiv.appendChild(feedback);
+                container.appendChild(qDiv);
+            });
+
+            updateProgress();
+            renderSlideSelector();
+        }
+
+        // Select Answer
+        function selectAnswer(questionIdx, optionIdx) {
+            const slide = slidesData[currentSlideIndex];
+            selectedAnswers[slide.id][questionIdx] = optionIdx;
+
+            if (!answered[slide.id][questionIdx]) {
+                answered[slide.id][questionIdx] = true;
+                const isCorrect = optionIdx === slide.questions[questionIdx].correctIndex;
+                if (isCorrect) {
+                    scores[slide.id].correct++;
+                }
+            }
+
+            renderSlide();
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const totalQuestions = slidesData.reduce((sum, s) => sum + s.questions.length, 0);
+            const totalCorrect = Object.values(scores).reduce((sum, s) => sum + s.correct, 0);
+
+            const percentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Slide ${currentSlideIndex + 1} of ${slidesData.length} | Questions: ${totalCorrect} / ${totalQuestions} Correct`;
+        }
+
+        // Navigation
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            renderSlide();
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                currentSlideIndex++;
+                renderSlide();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                renderSlide();
+            }
+        }
+
+        // Show Completion
+        function showCompletion() {
+            const totalCorrect = Object.values(scores).reduce((sum, s) => sum + s.correct, 0);
+            const totalQuestions = slidesData.reduce((sum, s) => sum + s.questions.length, 0);
+            const percentage = Math.round((totalCorrect / totalQuestions) * 100);
+
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('completionSection').classList.add('show');
+            document.getElementById('finalScore').textContent = percentage + '%';
+
+            let message = '';
+            if (percentage === 100) {
+                message = '🏆 Perfect Score! Outstanding knowledge of SoGA and case law!';
+            } else if (percentage >= 80) {
+                message = '✅ Excellent work! Strong understanding of the material.';
+            } else if (percentage >= 70) {
+                message = '👍 Good effort! Review the weaker areas before your exam.';
+            } else if (percentage >= 60) {
+                message = '📚 Decent start, but review the case laws and statutory sections more carefully.';
+            } else {
+                message = '📖 Review all slides and case laws thoroughly. You\'ve got this!';
+            }
+            document.getElementById('finalMessage').textContent = message;
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            currentSlideIndex = 0;
+            slidesData.forEach(slide => {
+                scores[slide.id] = { correct: 0, total: slide.questions.length };
+                selectedAnswers[slide.id] = {};
+                answered[slide.id] = {};
+                slide.questions.forEach((_, idx) => {
+                    selectedAnswers[slide.id][idx] = -1;
+                    answered[slide.id][idx] = false;
+                });
+            });
+            document.getElementById('testContainer').style.display = 'block';
+            document.getElementById('completionSection').classList.remove('show');
+            renderSlide();
+        }
+
+        // Initial render
+        renderSlide();
+    </script>
+</body>
+</html>

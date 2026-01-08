@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MN12005 Lecture 8 Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; }
+    .question { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+  </style>
+</head>
+<body>
+<h1>MN12005 Lecture 8 – Termination of Contract Quiz</h1>
+<p>Covers: discharge by performance, agreement, frustration, breach, remedies (liquidated, unliquidated, equitable) and case law (Cutter v Powell, Hoenig v Isaacs, Taylor v Caldwell, Jarvis v Swans Tours, etc.). [file:1]</p>
+
+<div id="quiz"></div>
+<button onclick="checkAnswers()">Check answers</button>
+<p id="score"></p>
+
+<script>
+const questions = [
+  // Slide 1 – overview: ways to discharge
+  {
+    text: "1. Contractual duties can be discharged by which of the following? (choose the BEST set)",
+    options: [
+      "Performance, agreement, frustration, breach",
+      "Offer, acceptance, consideration, intention",
+      "Misrepresentation, mistake, duress",
+      "Condition, warranty, innominate term"
+    ],
+    answer: 0
+  },
+  {
+    text: "2. 'Discharge of contract' primarily means:",
+    options: [
+      "The contract becomes void ab initio",
+      "The parties are released from further primary obligations",
+      "Only secondary obligations arise",
+      "The contract is illegal"
+    ],
+    answer: 1
+  },
+
+  // Slide 2 – performance, Cutter v Powell, Hoenig v Isaacs
+  {
+    text: "3. Which case illustrates that payment was contingent upon complete performance only?",
+    options: ["Cutter v Powell", "Hoenig v Isaacs", "Taylor v Caldwell", "Jarvis v Swans Tours"],
+    answer: 0
+  },
+  {
+    text: "4. In Hoenig v Isaacs, what was the key principle?",
+    options: [
+      "No payment at all if performance is incomplete",
+      "Substantial performance allows the price less the cost of defects",
+      "Any defect cancels the contract automatically",
+      "Frustration due to destruction of subject matter"
+    ],
+    answer: 1
+  },
+  {
+    text: "5. 'Acceptance of partial performance' means:",
+    options: [
+      "The innocent party must accept defective work",
+      "If the other party chooses to accept partial benefit, they must pay a reasonable sum",
+      "There is always a right to full contractual payment",
+      "Damages cannot be claimed"
+    ],
+    answer: 1
+  },
+
+  // Slide 3 – agreement
+  {
+    text: "6. How can an agreement discharge an existing contract?",
+    options: [
+      "Only by deed",
+      "By both parties mutually agreeing to release each other from outstanding obligations",
+      "Only if one party wishes to withdraw",
+      "Agreement cannot discharge; only performance can"
+    ],
+    answer: 1
+  },
+  {
+    text: "7. A clause requiring notice to terminate (e.g. 1 month’s notice) is an example of discharge by:",
+    options: ["Performance", "Agreement", "Frustration", "Breach"],
+    answer: 1
+  },
+
+  // Slide 4 – frustration, Taylor v Caldwell
+  {
+    text: "8. Frustration generally requires:",
+    options: [
+      "A foreseeable event making performance more expensive",
+      "A supervening impossibility unforeseen by the parties",
+      "Any change in market price",
+      "A mistake at the time of formation"
+    ],
+    answer: 1
+  },
+  {
+    text: "9. Taylor v Caldwell is authority that:",
+    options: [
+      "Substantial performance suffices",
+      "Parties can always claim damages after frustration",
+      "Destruction of the subject matter can frustrate the contract and discharge both parties",
+      "Mental distress damages are always available"
+    ],
+    answer: 2
+  },
+  {
+    text: "10. Which statute deals with the adjustment of losses after a contract has been frustrated?",
+    options: [
+      "Law Reform (Frustrated Contracts) Act 1943",
+      "Law Reform (Contributory Negligence) Act 1945",
+      "Unfair Contract Terms Act 1977",
+      "Misrepresentation Act 1967"
+    ],
+    answer: 0
+  },
+
+  // Slide 5 – breach: condition vs warranty
+  {
+    text: "11. Breach of a condition usually gives the innocent party:",
+    options: [
+      "Damages only",
+      "The option to repudiate the contract and claim damages",
+      "Specific performance automatically",
+      "No remedy"
+    ],
+    answer: 1
+  },
+  {
+    text: "12. Breach of a warranty usually gives:",
+    options: [
+      "A right to terminate only",
+      "No right to damages",
+      "A right to damages but not to terminate",
+      "Automatic frustration"
+    ],
+    answer: 2
+  },
+  {
+    text: "13. The right to repudiate on breach must be exercised:",
+    options: [
+      "At any time within 6 years",
+      "Promptly, or the right may be lost",
+      "Only after court approval",
+      "Only after frustration is declared"
+    ],
+    answer: 1
+  },
+
+  // Slide 6 & 7 – liquidated damages, penalties, Jarvis v Swans Tours
+  {
+    text: "14. A valid liquidated damages clause is best described as:",
+    options: [
+      "A genuine pre-estimate of loss agreed by the parties",
+      "A punishment imposed by the court",
+      "Always an unenforceable penalty",
+      "A clause with no connection to likely loss"
+    ],
+    answer: 0
+  },
+  {
+    text: "15. An 'in terrorem' clause is:",
+    options: [
+      "Intended mainly to frighten a party into performance, not to compensate loss",
+      "Always enforceable if written in a contract",
+      "A type of equitable remedy",
+      "A jurisdiction clause"
+    ],
+    answer: 0
+  },
+  {
+    text: "16. Jarvis v Swans Tours established that:",
+    options: [
+      "Damages are never available for distress",
+      "Where the object of a contract is enjoyment, damages for disappointment may be awarded",
+      "Holiday contracts cannot be enforced",
+      "Frustration applies whenever a holiday is disappointing"
+    ],
+    answer: 1
+  },
+
+  // Slide 8 – unliquidated, nominal, mitigation
+  {
+    text: "17. Unliquidated damages are:",
+    options: [
+      "Pre-agreed sums in the contract",
+      "Sums fixed by statute",
+      "Assessed by the court after breach where no fixed sum is agreed",
+      "Not available in contract"
+    ],
+    answer: 2
+  },
+  {
+    text: "18. Nominal damages are awarded when:",
+    options: [
+      "Loss is very high",
+      "Breach occurred but no actual loss is proved",
+      "The clause is penal",
+      "The court wishes to punish the defendant"
+    ],
+    answer: 1
+  },
+  {
+    text: "19. The duty to mitigate requires the claimant to:",
+    options: [
+      "Maximise their loss to obtain more damages",
+      "Take reasonable steps to minimise their loss",
+      "Do nothing until trial",
+      "Accept any offer from the defendant"
+    ],
+    answer: 1
+  },
+
+  // Slide 9 & 10 – equitable remedies, time limits
+  {
+    text: "20. Specific performance is generally:",
+    options: [
+      "A common law remedy available as of right",
+      "An equitable remedy, discretionary and not granted where damages are adequate",
+      "Unavailable in English law",
+      "Automatically granted for all land contracts"
+    ],
+    answer: 1
+  },
+  {
+    text: "21. 'Delay defeats equity' means that:",
+    options: [
+      "Equity remedies are available at any time",
+      "Equitable remedies will not be granted if the claimant has delayed unreasonably",
+      "Statutory limitation periods do not apply",
+      "Time is never of the essence in equity"
+    ],
+    answer: 1
+  },
+  {
+    text: "22. How long does a claimant normally have to bring an ordinary contractual claim (not involving land)?",
+    options: ["3 years", "6 years", "10 years", "12 years"],
+    answer: 1
+  },
+  {
+    text: "23. For cases involving land, the time limit mentioned in the lecture is:",
+    options: ["3 years", "6 years", "10 years", "12 years"],
+    answer: 3
+  }
+];
+
+function renderQuiz() {
+  const quizDiv = document.getElementById("quiz");
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    let html = `<p>${q.text}</p>`;
+    q.options.forEach((opt, j) => {
+      html += `
+        <label>
+          <input type="radio" name="q${i}" value="${j}">
+          ${opt}
+        </label><br>`;
+    });
+    html += `<p class="feedback" id="fb${i}"></p>`;
+    div.innerHTML = html;
+    quizDiv.appendChild(div);
+  });
+}
+
+function checkAnswers() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const radios = document.getElementsByName("q" + i);
+    let selected = -1;
+    for (const r of radios) {
+      if (r.checked) selected = parseInt(r.value);
+    }
+    const fb = document.getElementById("fb" + i);
+    if (selected === q.answer) {
+      score++;
+      fb.textContent = "Correct";
+      fb.className = "feedback correct";
+    } else {
+      fb.textContent = "Revise the relevant slide/case in the lecture.";
+      fb.className = "feedback incorrect";
+    }
+  });
+  document.getElementById("score").textContent =
+    "You scored " + score + " out of " + questions.length;
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exclusion Clauses – Exam Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* Perplexity Design System (trimmed to essentials, as required) */
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      --space-0: 0;
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04),
+        0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+    *, *::before, *::after { box-sizing: inherit; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(33,128,141,0.08), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(94,82,64,0.08), transparent 55%);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+      line-height: var(--line-height-tight);
+    }
+    h2 {
+      font-size: var(--font-size-3xl);
+      margin-bottom: 4px;
+    }
+    h3 {
+      font-size: var(--font-size-xl);
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      color: var(--color-text-secondary);
+    }
+
+    .app-shell {
+      background-color: var(--color-surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-card-border);
+      padding: 20px 20px 24px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .header-main {
+      flex: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: var(--font-size-xs);
+      background-color: rgba(var(--color-teal-500-rgb), 0.08);
+      color: var(--color-primary);
+      border: 1px solid rgba(var(--color-teal-500-rgb), 0.18);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-base);
+      border: 1px solid var(--color-border);
+      background-color: rgba(var(--color-brown-600-rgb), 0.04);
+      font-size: var(--font-size-xs);
+      cursor: pointer;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .topic-list {
+      border-radius: 12px;
+      border: 1px solid var(--color-card-border-inner);
+      background-color: var(--color-cream-50);
+      padding: 12px 12px 12px;
+    }
+
+    .topic-list h3 {
+      margin-bottom: 4px;
+    }
+
+    .topic-list p {
+      font-size: var(--font-size-sm);
+      margin-bottom: 8px;
+    }
+
+    .topic-item {
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+      border: 1px solid transparent;
+    }
+
+    .topic-item:last-child { margin-bottom: 0; }
+
+    .topic-item:hover {
+      background-color: rgba(var(--color-brown-600-rgb), 0.06);
+      border-color: rgba(var(--color-brown-600-rgb), 0.16);
+      transform: translateY(-1px);
+    }
+
+    .topic-item.active {
+      background-color: rgba(var(--color-teal-500-rgb), 0.08);
+      border-color: rgba(var(--color-teal-500-rgb), 0.4);
+    }
+
+    .topic-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text);
+    }
+
+    .topic-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: var(--font-size-xs);
+      border: 1px solid rgba(var(--color-slate-500-rgb), 0.25);
+      color: var(--color-text-secondary);
+      background-color: rgba(var(--color-gray-200-rgb,245,245,245), 0.7);
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    .case-chip {
+      border-color: rgba(var(--color-orange-500-rgb), 0.5);
+      color: var(--color-orange-500);
+      background-color: rgba(var(--color-orange-500-rgb), 0.08);
+    }
+
+    .content-card {
+      border-radius: 12px;
+      border: 1px solid var(--color-card-border-inner);
+      background-color: var(--color-cream-50);
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .content-header h3 {
+      margin-bottom: 2px;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-card-border-inner);
+      background-color: rgba(var(--color-brown-600-rgb), 0.04);
+      white-space: nowrap;
+    }
+
+    .slide-summary {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .key-points {
+      padding-left: 18px;
+      margin: 4px 0 4px;
+      font-size: var(--font-size-sm);
+    }
+    .key-points li { margin-bottom: 2px; }
+
+    .question-block {
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--color-card-border-inner);
+      background-color: var(--color-surface);
+      padding: 10px 10px 8px;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .question-text {
+      font-size: var(--font-size-sm);
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+      border: 1px solid transparent;
+      font-size: var(--font-size-sm);
+    }
+
+    .option input[type="radio"] {
+      margin-top: 2px;
+    }
+
+    .option.correct {
+      background-color: rgba(var(--color-success-rgb,33,128,141), 0.08);
+      border-color: rgba(var(--color-success-rgb,33,128,141), 0.4);
+    }
+
+    .option.incorrect {
+      background-color: rgba(var(--color-error-rgb,192,21,47), 0.06);
+      border-color: rgba(var(--color-error-rgb,192,21,47), 0.4);
+    }
+
+    .feedback {
+      font-size: var(--font-size-xs);
+      min-height: 16px;
+    }
+
+    .feedback.correct {
+      color: var(--color-success);
+    }
+    .feedback.incorrect {
+      color: var(--color-error);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: var(--radius-base);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      border: none;
+      transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-btn-primary-text);
+    }
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-0.5px);
+    }
+    .btn-secondary {
+      background-color: var(--color-secondary);
+      color: var(--color-text);
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-secondary-hover);
+    }
+
+    .stats {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .case-highlight {
+      margin-top: 6px;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .case-highlight span {
+      color: var(--color-text);
+      font-weight: var(--font-weight-medium);
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+        format('woff2');
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <div class="header">
+        <div class="header-main">
+          <div class="pill">Contract Law · Exclusion &amp; Limitation Clauses</div>
+          <h1>Exclusion Clauses Exam Trainer</h1>
+          <p class="tagline">
+            Single‑page revision site based on your lecture slides: walk through each topic,
+            then answer multiple‑choice questions, including case‑law applications.
+          </p>
+        </div>
+        <button class="mode-toggle" id="modeToggle" type="button" aria-label="Toggle colour scheme">
+          <span>Light</span> / <span>Dark</span>
+        </button>
+      </div>
+
+      <div class="layout">
+        <aside class="topic-list" aria-label="Slide topics">
+          <h3>Topics / Slides</h3>
+          <p>Select a topic to view its summary and exam‑style questions.</p>
+          <div id="topicsContainer"></div>
+        </aside>
+
+        <main class="content-card" aria-live="polite">
+          <div class="content-header">
+            <div>
+              <h3 id="topicTitle">Select a topic to begin</h3>
+              <p id="topicSlideRef" class="slide-summary"></p>
+            </div>
+            <div class="badge" id="topicBadge">Common law &amp; statute</div>
+          </div>
+          <p id="topicSummary" class="slide-summary">
+            Use the panel on the left to pick a slide. For each slide, you will see:
+            a concise doctrinal summary, key points, and multiple‑choice questions,
+            including at least one short fact‑pattern question using a leading case.
+          </p>
+          <ul id="topicPoints" class="key-points"></ul>
+
+          <div id="questionsContainer"></div>
+
+          <div class="controls">
+            <div>
+              <button id="prevTopic" class="btn btn-secondary" type="button">Previous topic</button>
+              <button id="nextTopic" class="btn btn-secondary" type="button">Next topic</button>
+            </div>
+            <div class="stats" id="statsDisplay">
+              Score: 0 / 0 · Accuracy: 0%
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data model: topics representing slides + cases from the uploaded presentation[file:10]
+    const topics = [
+      {
+        id: 'overview',
+        title: 'Overview & Learning Outcomes',
+        slideRef: 'Slides 1–2',
+        badge: 'Orientation',
+        summary:
+          'Purpose and structure of the topic: why exclusion and limitation clauses matter, and how common law and statutes (UCTA 1977, CRA 2015) control them.',
+        points: [
+          'Distinguish exclusion clauses (exclude liability) from limitation clauses (cap liability).',
+          'Understand that freedom of contract is limited by inequality of bargaining power and standard form contracts.',
+          'Know that regulation is both by common law (incorporation, construction) and by statute (UCTA, CRA).'
+        ],
+        questions: [
+          {
+            id: 'q1_overview',
+            style: 'doctrine',
+            text: 'Which of the following best describes a limitation clause (as opposed to an exclusion clause)?',
+            options: [
+              'A term that completely removes any contractual liability in the event of breach.',
+              'A term that limits the amount or type of liability that a party will have if breach occurs.',
+              'A term that sets out the primary obligations of the parties under the contract.',
+              'A term implied by statute to protect consumers dealing with traders.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Limitation clauses seek to limit (cap) the extent of liability, for example to a fixed monetary sum, whereas exclusion clauses attempt to remove liability altogether.[file:10]'
+          },
+          {
+            id: 'q2_overview',
+            style: 'policy',
+            text: 'Why did the growth of standard form contracts lead to stricter control of exclusion clauses?',
+            options: [
+              'Because standard form contracts usually favour consumers over traders.',
+              'Because they are always negotiated individually, so courts scrutinise them more.',
+              'Because the party presented with the standard terms often has weak bargaining power and no real opportunity to negotiate.',
+              'Because Parliament abolished freedom of contract in the late 20th century.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'Standard form contracts are typically offered on a “take it or leave it” basis, giving the drafting party much stronger bargaining power; this prompted courts and Parliament to regulate exclusion clauses more strictly.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'common-law-structure',
+        title: 'Common Law Regulation: Structure',
+        slideRef: 'Slide 3–4',
+        badge: 'Framework',
+        summary:
+          'Common law asks two sequential questions: (1) Incorporation – is the clause a term of the contract? (2) Construction – does the clause, properly interpreted, cover the loss in issue and is it clear?',
+        points: [
+          'Incorporation focuses on signature, reasonable notice, and consistent course of dealing.',
+          'Construction focuses on clarity, scope, and any ambiguity (contra proferentem).',
+          'Statutory controls matter only after a clause would otherwise be effective at common law.'
+        ],
+        questions: [
+          {
+            id: 'q1_commonlaw',
+            style: 'doctrine',
+            text: 'In what order should a court normally analyse an exclusion clause?',
+            options: [
+              'Construction, then incorporation, then statutory controls.',
+              'Incorporation, then statutory controls, then construction.',
+              'Incorporation, then construction, then (if needed) statutory controls such as UCTA/CRA.',
+              'Statutory controls only; incorporation and construction are irrelevant.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'First the clause must be incorporated; second it must be construed as covering the loss; only then does the court consider statutory controls such as UCTA 1977 and CRA 2015.[file:10]'
+          },
+          {
+            id: 'q2_commonlaw',
+            style: 'application',
+            text: 'A trader relies on a clause that appears on the back of a receipt handed to the customer after payment. What is the first common‑law question?',
+            options: [
+              'Whether the clause is reasonable under UCTA.',
+              'Whether the clause was properly incorporated into the contract by reasonable notice.',
+              'Whether the clause is compatible with the Consumer Rights Act 2015.',
+              'Whether the clause is contrary to public policy.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Before asking whether the clause is reasonable or fair, the court asks whether it forms part of the contract at all, i.e. whether it was incorporated by signature or reasonable notice.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'signature',
+        title: 'Incorporation by Signature',
+        slideRef: 'Slide 5',
+        badge: 'Incorporation',
+        summary:
+          'If a party signs a contractual document, they are generally bound by its terms, even if they have not read them, subject to exceptions such as misrepresentation.',
+        points: [
+          'L’Estrange v Graucob: signature binds to contractual terms, even unread.',
+          'Curtis v Chemical Cleaning: misrepresentation about the scope of a clause prevents reliance on it.',
+          'Signature only works if the document is of a contractual nature.'
+        ],
+        questions: [
+          {
+            id: 'q1_signature',
+            style: 'case-law',
+            text: 'L’Estrange v Graucob stands for which proposition?',
+            options: [
+              'A party is not bound by an exclusion clause unless they have read it.',
+              'A signed contractual document generally binds a party to all its terms, whether read or not.',
+              'A misrepresentation always rescinds a contract automatically.',
+              'A consumer contract is always subject to CRA 2015.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'In L’Estrange v Graucob, the claimant was bound by an exclusion clause contained in the signed order form, even though she had not read it; signature indicated assent to the terms.[file:10]'
+          },
+          {
+            id: 'q2_signature',
+            style: 'application',
+            text: 'In Curtis v Chemical Cleaning, why was the cleaner unable to rely on the signed exclusion clause?',
+            options: [
+              'Because the clause was not printed in red ink with a big red hand.',
+              'Because the document was not a contractual document.',
+              'Because the assistant misrepresented the scope of the clause when asking Mrs Curtis to sign.',
+              'Because exclusion clauses are always void in consumer contracts.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'The assistant assured Mrs Curtis that the clause only excluded liability for beads and sequins, when in fact it was much wider; this misrepresentation meant the wide clause was not effectively incorporated.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'unsigned-notices',
+        title: 'Unsigned Documents & Reasonable Notice',
+        slideRef: 'Slides 6–9',
+        badge: 'Incorporation',
+        summary:
+          'Where there is no signature, exclusion clauses may be incorporated through reasonable notice in a contractual document, provided the notice is timely, in a contractual document, and sufficiently prominent—especially for onerous terms.',
+        points: [
+          'Timing: terms must be notified before or at the time of contracting (Olley v Marlborough Court Hotel).',
+          'Nature of document: the document must reasonably appear contractual (Chapelton v Barry UDC).',
+          'Sufficiency: more onerous/unusual clauses require more striking notice (Interfoto v Stiletto; red‑hand rule).'
+        ],
+        questions: [
+          {
+            id: 'q1_unsigned_timing',
+            style: 'case-law',
+            text: 'In Olley v Marlborough Court Hotel, why was the exclusion clause on the back of the bedroom door ineffective?',
+            options: [
+              'Because it was printed in too small a font.',
+              'Because hotel notices are never contractual.',
+              'Because the notice was brought to the guest’s attention only after the contract had been concluded at check‑in.',
+              'Because the hotel had stronger bargaining power than the guest.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'The contract was formed at the hotel reception; the guest saw the notice only after entering the room, so the term was not incorporated—notice must be given before or at contracting.[file:10]'
+          },
+          {
+            id: 'q2_unsigned_nature',
+            style: 'case-law',
+            text: 'Chapelton v Barry UDC is authority for which proposition?',
+            options: [
+              'All receipts are contractual documents.',
+              'A deckchair ticket handed over after acceptance of the chair was merely a receipt and not a contractual document, so its exclusion clause was not incorporated.',
+              'Local authorities can never rely on exclusion clauses.',
+              'A notice at the point of hire always suffices to incorporate terms.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'The court held that the ticket looked like a mere receipt, not a document containing contractual terms, and it was issued after the contract was formed; therefore the exclusion clause on the back was not incorporated.[file:10]'
+          },
+          {
+            id: 'q3_unsigned_sufficiency',
+            style: 'application',
+            text: 'Which best reflects the “red hand” principle (as used in Interfoto v Stiletto)?',
+            options: [
+              'Ambiguous terms are always construed against the drafter.',
+              'The more unusual or onerous a clause, the more clearly and prominently it must be brought to the other party’s attention.',
+              'All exclusion clauses must be printed in red ink to be valid.',
+              'Onerous clauses are automatically void without considering notice.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Lord Denning suggested that especially onerous clauses might need to be printed in red ink with a red hand pointing to them; Interfoto confirms that such terms require particularly clear notice.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'construction',
+        title: 'Construction & Contra Proferentem',
+        slideRef: 'Slide 10',
+        badge: 'Construction',
+        summary:
+          'Even if incorporated, an exclusion clause is only effective if, on its proper construction, it clearly covers the loss. Ambiguities are resolved against the party seeking to rely on the clause (contra proferentem).',
+        points: [
+          'Clear wording required; ambiguities undermine the clause.',
+          'Contra proferentem: interpret doubtful wording against the proferens (the party relying on it).',
+          'CRA 2015 s 69 applies a consumer‑friendly version of this principle.'
+        ],
+        questions: [
+          {
+            id: 'q1_construction',
+            style: 'case-law',
+            text: 'In Andrews Bros v Singer, why did the seller fail to rely on the exclusion clause?',
+            options: [
+              'Because the clause was not printed in red ink.',
+              'Because the clause excluded only implied terms, while the breach concerned an express term that the cars would be “new”.',
+              'Because exclusion clauses cannot apply to sale of goods contracts.',
+              'Because the buyer was a consumer and CRA 2015 automatically invalidated the clause.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'The contract expressly required “new Singer cars”; the exclusion clause covered only implied terms. Delivering a used car breached an express term, so the clause did not cover the loss and any ambiguity was resolved contra proferentem.[file:10]'
+          },
+          {
+            id: 'q2_construction',
+            style: 'application',
+            text: 'A clause states “no liability for any implied condition or warranty”. The seller delivers goods that clearly do not match an express description. Applying Andrews Bros v Singer, what is the likely result?',
+            options: [
+              'The clause excludes all liability, express and implied.',
+              'The clause excludes liability for both express and implied terms if the parties intended this.',
+              'The clause does not exclude liability for breach of an express description term.',
+              'The clause is automatically void under UCTA 1977.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'On its wording, the clause deals only with implied terms, so the court will not strain the language to cover express terms; any doubt would be resolved against the party relying on it.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'statutory-overview',
+        title: 'Statutory Control: UCTA & CRA',
+        slideRef: 'Slide 11',
+        badge: 'Statute',
+        summary:
+          'Non‑consumer contracts are primarily controlled by the Unfair Contract Terms Act 1977, while consumer contracts fall under the Consumer Rights Act 2015. These statutes render certain terms automatically ineffective or subject them to a reasonableness/fairness test.',
+        points: [
+          'UCTA 1977: mainly business‑to‑business and some business‑to‑consumer exclusions.',
+          'CRA 2015: core framework for consumer contracts and notices.',
+          'Statutory controls matter only after incorporation and construction at common law.'
+        ],
+        questions: [
+          {
+            id: 'q1_stat_overview',
+            style: 'doctrine',
+            text: 'Which pairing is correct?',
+            options: [
+              'UCTA 1977 – consumer contracts; CRA 2015 – non‑consumer contracts.',
+              'UCTA 1977 – non‑consumer contracts; CRA 2015 – consumer contracts.',
+              'Both UCTA 1977 and CRA 2015 apply only to consumer contracts.',
+              'Neither UCTA 1977 nor CRA 2015 applies to exclusion clauses.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'The lecture materials distinguish non‑consumer contracts (UCTA 1977) from consumer contracts (CRA 2015) for the purpose of statutory regulation of exclusion and limitation clauses.[file:10]'
+          },
+          {
+            id: 'q2_stat_overview',
+            style: 'application',
+            text: 'After determining that an exclusion clause is incorporated and clearly covers the loss, what is the next step where the contract is between two businesses?',
+            options: [
+              'Apply the CRA 2015 fairness test.',
+              'Apply UCTA 1977 to see whether the clause is automatically ineffective or must satisfy the reasonableness test.',
+              'Automatically enforce the clause because it is a business contract.',
+              'Ignore statutory controls because common law is sufficient.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'For non‑consumer contracts, UCTA 1977 sets out when exclusion or limitation clauses are void or subject to reasonableness.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'death-personal-injury',
+        title: 'Death or Personal Injury by Negligence',
+        slideRef: 'Slide 12',
+        badge: 'Automatic invalidity',
+        summary:
+          'Certain exclusion clauses are automatically ineffective, regardless of reasonableness. Chief among these are clauses seeking to exclude or restrict liability for negligence causing death or personal injury.',
+        points: [
+          'UCTA 1977 s 2(1): any term or notice excluding liability for negligence causing death or personal injury is void.',
+          'CRA 2015 s 65: traders cannot exclude or restrict liability for death or personal injury resulting from negligence in consumer contracts.',
+          'No reasonableness test applies once s 2(1) or s 65 is engaged.'
+        ],
+        questions: [
+          {
+            id: 'q1_death',
+            style: 'doctrine',
+            text: 'Which statement best reflects the effect of UCTA 1977 s 2(1)?',
+            options: [
+              'It makes exclusion of liability for death or personal injury by negligence subject to a reasonableness test.',
+              'It renders void any term that seeks to exclude or restrict liability for negligence causing death or personal injury.',
+              'It allows exclusion of liability for death but not for personal injury.',
+              'It applies only to consumer contracts.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Section 2(1) UCTA declares such clauses void; they cannot be saved by reasonableness.[file:10]'
+          },
+          {
+            id: 'q2_death',
+            style: 'application',
+            text: 'A gym displays a notice: “Use of equipment is entirely at your own risk; we accept no liability for any injury or death caused by our negligence.” A consumer is seriously injured due to faulty equipment. What is the legal position?',
+            options: [
+              'The clause is valid if reasonable under s 11 UCTA.',
+              'The clause is valid because the consumer accepted the risk.',
+              'Under s 2(1) UCTA and s 65 CRA, the clause is automatically ineffective; the gym cannot exclude liability for negligent personal injury.',
+              'The clause is valid because it is only a notice, not a contract term.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'Both UCTA 1977 s 2(1) and CRA 2015 s 65 prohibit exclusion or restriction of liability for death or personal injury resulting from negligence.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'cra-fairness',
+        title: 'CRA 2015: Fairness Test',
+        slideRef: 'Slide 13',
+        badge: 'Consumer fairness',
+        summary:
+          'Under CRA 2015, an unfair term of a consumer contract is not binding on the consumer if, contrary to the requirement of good faith, it causes a significant imbalance in the parties’ rights and obligations to the detriment of the consumer.',
+        points: [
+          'CRA applies only between a trader and a consumer.',
+          'Three core elements: significant imbalance, lack of good faith, detriment to the consumer.',
+          'Fairness factors include bargaining power, inducements, special orders, and the trader’s overall fairness.'
+        ],
+        questions: [
+          {
+            id: 'q1_cra',
+            style: 'doctrine',
+            text: 'Which combination correctly reflects the three elements of “unfairness” under CRA 2015 s 62?',
+            options: [
+              'Good faith, reasonableness, legality.',
+              'Significant imbalance, good faith, detriment to the consumer.',
+              'Good faith, inequality of bargaining power, reasonableness.',
+              'Detriment to the trader, significant imbalance, reasonableness.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Section 62 defines an unfair term by reference to significant imbalance, contrary to the requirement of good faith, and detriment to the consumer.[file:10]'
+          },
+          {
+            id: 'q2_cra',
+            style: 'application',
+            text: 'A trader’s standard terms allow it to cancel a consumer’s order at any time without reason, while charging the consumer 50% of the price if the consumer cancels. Which CRA factor most clearly suggests unfairness?',
+            options: [
+              'The goods are made to special order.',
+              'There is a significant imbalance in rights and obligations to the detriment of the consumer.',
+              'The trader is a micro‑enterprise.',
+              'The clause is expressed in plain language.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'The term heavily favours the trader and burdens the consumer, creating a significant imbalance to the consumer’s detriment.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'ucta-reasonableness',
+        title: 'UCTA 1977: Reasonableness (s 2(2) & s 11)',
+        slideRef: 'Slide 14',
+        badge: 'Reasonableness',
+        summary:
+          'Where negligence causes property damage or pure economic loss (not death or personal injury), UCTA s 2(2) allows exclusion or limitation only if the clause satisfies the s 11 reasonableness test, assessed at the time of contracting.',
+        points: [
+          's 2(2) applies to non‑fatal personal interests: property and economic loss.',
+          's 11 defines reasonableness by reference to what was fair and reasonable when the contract was made.',
+          'Schedule 2 provides non‑exhaustive guidelines for assessing reasonableness.'
+        ],
+        questions: [
+          {
+            id: 'q1_ucta_reason',
+            style: 'doctrine',
+            text: 'According to UCTA s 11, when is a term “reasonable”?',
+            options: [
+              'When it seems fair in hindsight after litigation.',
+              'When it was a fair and reasonable one to include having regard to the circumstances known or reasonably foreseeable at the time of contracting.',
+              'When the party relying on it is a consumer.',
+              'When the term is written in plain English.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Section 11 focuses on whether it was fair and reasonable to include the term at the time the contract was made, not on hindsight after the breach.[file:10]'
+          },
+          {
+            id: 'q2_ucta_reason',
+            style: 'application',
+            text: 'A courier company limits its liability for damage to parcels to £100 unless the customer pays extra for insurance. The contract is between two businesses. Which is the best approach under UCTA?',
+            options: [
+              'The clause is automatically void because it limits liability for property damage.',
+              'The clause is automatically valid because both parties are businesses.',
+              'The clause is subject to the reasonableness test under ss 2(2) and 11 UCTA, considering Schedule 2 factors.',
+              'The clause is governed only by CRA 2015.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'Limiting liability for negligence causing property loss in a non‑consumer contract engages s 2(2), making the clause effective only if reasonable under s 11 and Schedule 2.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'schedule2',
+        title: 'UCTA Schedule 2 Guidelines',
+        slideRef: 'Slide 15',
+        badge: 'Reasonableness factors',
+        summary:
+          'Schedule 2 lists guidelines for assessing whether a term is reasonable, including bargaining strength, inducements, knowledge of the term, practicability of compliance with conditions, and whether goods were made to special order.',
+        points: [
+          'Relative bargaining strength and availability of alternatives.',
+          'Inducements and opportunity to contract on different terms.',
+          'Knowledge (or constructive knowledge) of the term and trade custom.',
+          'Practicability of complying with conditions attached to exclusions.',
+          'Special order goods may justify greater protection for the supplier.'
+        ],
+        questions: [
+          {
+            id: 'q1_schedule',
+            style: 'doctrine',
+            text: 'Which of the following is NOT explicitly listed as a Schedule 2 factor?',
+            options: [
+              'Relative bargaining strength of the parties.',
+              'Whether the customer received an inducement to accept the term.',
+              'Whether the goods were manufactured or adapted to the customer’s special order.',
+              'Whether the term is drafted in the active rather than passive voice.'
+            ],
+            correctIndex: 3,
+            explanation:
+              'Drafting in the active voice is not a Schedule 2 factor; the other options mirror the statutory guidelines.[file:10]'
+          },
+          {
+            id: 'q2_schedule',
+            style: 'application',
+            text: 'A small business signs a standard‑form IT services contract with a large supplier, containing a wide limitation clause. The small business had no realistic alternative provider. Which Schedule 2 factor is most relevant?',
+            options: [
+              'Whether the goods were made to special order.',
+              'The strength of the parties’ bargaining positions and the availability of alternative suppliers.',
+              'Whether the customer received an inducement.',
+              'Whether the clause was printed in red ink.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'Schedule 2(a) emphasises bargaining strength and alternative ways the customer’s requirements could have been met; lack of alternatives suggests unreasonableness.[file:10]'
+          }
+        ]
+      },
+      {
+        id: 'reasonableness-cases',
+        title: 'Reasonableness: Case Law',
+        slideRef: 'Slide 16',
+        badge: 'Case law',
+        summary:
+          'Case law illustrates how the reasonableness test operates in practice: Smith v Eric S Bush shows an unreasonable clause against a consumer‑type party; Watford Electronics v Sanderson CFL shows deference to negotiated terms between sophisticated businesses.',
+        points: [
+          'Smith v Eric S Bush: exclusion of surveyor’s liability held unreasonable due to inequality of bargaining power, reliance, and low cost of taking care.',
+          'Watford Electronics v Sanderson CFL: court upheld negotiated limitation clauses between substantial, experienced companies with equal bargaining power.',
+          'Courts are more willing to intervene where weaker parties face standard‑form clauses.'
+        ],
+        questions: [
+          {
+            id: 'q1_reason_cases',
+            style: 'case-law',
+            text: 'Why was the exclusion clause in Smith v Eric S Bush held unreasonable under UCTA?',
+            options: [
+              'Because it attempted to exclude liability for death or personal injury.',
+              'Because the surveyor was a consumer, not a trader.',
+              'Because there was inequality of bargaining power and the buyer reasonably relied on the valuation, while the cost of taking care was low.',
+              'Because any exclusion clause in a mortgage valuation is automatically void.'
+            ],
+            correctIndex: 2,
+            explanation:
+              'The buyer had no realistic ability to negotiate, relied heavily on the valuation, and the surveyor could cheaply avoid the risk by exercising proper care; these factors made the clause unreasonable.[file:10]'
+          },
+          {
+            id: 'q2_reason_cases',
+            style: 'case-law',
+            text: 'What general approach did the Court of Appeal take in Watford Electronics v Sanderson CFL?',
+            options: [
+              'To scrutinise and frequently strike down negotiated exclusion clauses between large companies.',
+              'To presume that negotiated exclusion or limitation clauses between parties of equal bargaining power are reasonable.',
+              'To hold that UCTA does not apply to IT contracts.',
+              'To automatically apply CRA 2015 instead of UCTA.'
+            ],
+            correctIndex: 1,
+            explanation:
+              'The court emphasised that where experienced commercial parties of equal bargaining strength negotiate terms, their agreed allocation of risk should generally be upheld as reasonable.[file:10]'
+          }
+        ]
+      }
+    ];
+
+    // State
+    let currentTopicIndex = 0;
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+
+    const topicsContainer = document.getElementById('topicsContainer');
+    const topicTitle = document.getElementById('topicTitle');
+    const topicSlideRef = document.getElementById('topicSlideRef');
+    const topicBadge = document.getElementById('topicBadge');
+    const topicSummary = document.getElementById('topicSummary');
+    const topicPoints = document.getElementById('topicPoints');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const statsDisplay = document.getElementById('statsDisplay');
+    const prevBtn = document.getElementById('prevTopic');
+    const nextBtn = document.getElementById('nextTopic');
+    const modeToggle = document.getElementById('modeToggle');
+
+    function renderTopicsList() {
+      topicsContainer.innerHTML = '';
+      topics.forEach((t, index) => {
+        const item = document.createElement('div');
+        item.className = 'topic-item' + (index === currentTopicIndex ? ' active' : '');
+        item.dataset.index = index;
+
+        const left = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'topic-title';
+        title.textContent = t.title;
+        const meta = document.createElement('div');
+        meta.className = 'topic-meta';
+        meta.textContent = t.slideRef;
+
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const right = document.createElement('div');
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = `${t.questions.length} Qs`;
+        right.appendChild(chip);
+
+        // show if there is explicit case law
+        if (t.points.some(p => p.toLowerCase().includes('v '))) {
+          const caseChip = document.createElement('span');
+          caseChip.className = 'chip case-chip';
+          caseChip.textContent = 'Cases';
+          right.appendChild(caseChip);
+        }
+
+        item.appendChild(left);
+        item.appendChild(right);
+
+        item.addEventListener('click', () => {
+          currentTopicIndex = index;
+          renderTopic();
+          renderTopicsList();
+        });
+
+        topicsContainer.appendChild(item);
+      });
+    }
+
+    function renderTopic() {
+      const t = topics[currentTopicIndex];
+      topicTitle.textContent = t.title;
+      topicSlideRef.textContent = t.slideRef;
+      topicBadge.textContent = t.badge;
+      topicSummary.textContent = t.summary;
+
+      topicPoints.innerHTML = '';
+      t.points.forEach(pt => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        topicPoints.appendChild(li);
+      });
+
+      questionsContainer.innerHTML = '';
+      t.questions.forEach((q, idx) => {
+        const block = document.createElement('section');
+        block.className = 'question-block';
+
+        const meta = document.createElement('div');
+        meta.className = 'question-meta';
+        const left = document.createElement('span');
+        left.textContent = `Question ${idx + 1} · ${q.style === 'case-law' ? 'Case law' : q.style === 'application' ? 'Application' : 'Doctrine'}`;
+        const right = document.createElement('span');
+        right.textContent = 'Single best answer';
+        meta.appendChild(left);
+        meta.appendChild(right);
+
+        const text = document.createElement('div');
+        text.className = 'question-text';
+        text.textContent = q.text;
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+        feedback.textContent = '';
+
+        q.options.forEach((opt, optIndex) => {
+          const optionLabel = document.createElement('label');
+          optionLabel.className = 'option';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = q.id;
+          radio.value = optIndex;
+          radio.addEventListener('change', () => {
+            // prevent double counting
+            const alreadyMarked =
+              optionLabel.classList.contains('correct') ||
+              optionLabel.classList.contains('incorrect');
+            const anyMarked = Array.from(optionsDiv.children).some(child =>
+              child.classList.contains('correct') || child.classList.contains('incorrect')
+            );
+            if (!alreadyMarked && !anyMarked) {
+              totalAnswered += 1;
+              if (optIndex === q.correctIndex) {
+                totalCorrect += 1;
+                optionLabel.classList.add('correct');
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                feedback.textContent = 'Correct – ' + q.explanation;
+              } else {
+                optionLabel.classList.add('incorrect');
+                feedback.classList.remove('correct');
+                feedback.classList.add('incorrect');
+                feedback.textContent = 'Not quite – ' + q.explanation;
+                // also highlight correct option
+                const correctOption = optionsDiv.children[q.correctIndex];
+                if (correctOption) {
+                  correctOption.classList.add('correct');
+                }
+              }
+              updateStats();
+            }
+          });
+
+          const spanText = document.createElement('span');
+          spanText.textContent = opt;
+
+          optionLabel.appendChild(radio);
+          optionLabel.appendChild(spanText);
+          optionsDiv.appendChild(optionLabel);
+        });
+
+        block.appendChild(meta);
+        block.appendChild(text);
+        block.appendChild(optionsDiv);
+        block.appendChild(feedback);
+
+        if (q.style === 'case-law') {
+          const caseDiv = document.createElement('div');
+          caseDiv.className = 'case-highlight';
+          caseDiv.innerHTML =
+            '<span>Case focus:</span> remember to link facts and ratio to the statutory or common‑law principle in exam answers.';
+          block.appendChild(caseDiv);
+        }
+
+        questionsContainer.appendChild(block);
+      });
+    }
+
+    function updateStats() {
+      const accuracy = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
+      statsDisplay.textContent = `Score: ${totalCorrect} / ${totalAnswered} · Accuracy: ${accuracy}%`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentTopicIndex = (currentTopicIndex - 1 + topics.length) % topics.length;
+      renderTopic();
+      renderTopicsList();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentTopicIndex = (currentTopicIndex + 1) % topics.length;
+      renderTopic();
+      renderTopicsList();
+    });
+
+    modeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-color-scheme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-color-scheme', next);
+    });
+
+    // Initialise
+    renderTopicsList();
+    renderTopic();
+    updateStats();
+  </script>
+</body>
+</html>
